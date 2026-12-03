@@ -1,0 +1,34 @@
+name: Bug report
+description: Report unexpected behavior in TheAngrySkills.
+title: "Bug: "
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Do not include secrets or private data. Use the private reporting route for security vulnerabilities.
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Include the actual result and relevant redacted output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the smallest reproducible example or commands.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the TheAngrySkills version or commit, OS, Node version, and host and version if relevant.
+    validations:
+      required: true

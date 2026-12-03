@@ -1,0 +1,26 @@
+name: Feature request
+description: Propose a change to TheAngrySkills.
+title: "Feature: "
+body:
+  - type: markdown
+    attributes:
+      value: Open an issue before starting nontrivial work. This issue is public; do not share secrets or private data.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the workflow and where it breaks down today.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What outcome would solve it?
+      description: Describe what a user would be able to do and how they could tell it worked.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Include existing workarounds, if any.

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/TheAngryPit/TheAngrySkills-Manager/security/advisories/new
+    about: On this repository's Security and quality tab, select Report a vulnerability. Do not open a public issue.

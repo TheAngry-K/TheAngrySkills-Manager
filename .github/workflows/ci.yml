@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Portable checks (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Set up Node.js 26
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '26.14.0'
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts
+      - name: Build and type-check
+        id: build
+        run: npm run build
+      - name: Lint
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run lint
+      - name: Check source structure
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run check
+      - name: Check source comments
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run check:comments
+      - name: Run portable tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        shell: bash
+        run: |
+          unset THEANGRY_REAL_OPENCLAW THEANGRY_REAL_HERMES
+          scratch="$(mktemp -d)"
+          trap 'rm -rf -- "$scratch"' EXIT
+          mkdir -m 700 "$scratch/home" "$scratch/tmp"
+          export HOME="$scratch/home" TMPDIR="$scratch/tmp" TMP="$scratch/tmp" TEMP="$scratch/tmp"
+          umask 022
+          shopt -s nullglob
+          tests=()
+          for file in dist/tests/*.test.js; do
+            [[ "$file" == dist/tests/autostart.test.js ]] || tests+=("$file")
+          done
+          if ((${#tests[@]} == 0)); then
+            printf '%s\n' 'No compiled portable tests; run npm run build first.' >&2
+            exit 1
+          fi
+          node --test "${tests[@]}"
+
+  merge:
+    name: Can this merge?
+    if: ${{ always() }}
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require both platform jobs to pass
+        shell: bash
+        env:
+          MATRIX_RESULT: ${{ needs.test.result }}
+        run: |
+          if [[ "$MATRIX_RESULT" != success ]]; then
+            printf 'Portable checks did not pass (result: %s).\n' "$MATRIX_RESULT" >&2
+            exit 1
+          fi
