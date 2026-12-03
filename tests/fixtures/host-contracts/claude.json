@@ -1,0 +1,535 @@
+{
+ "binary": "2.1.334 (Claude Code)",
+ "recorded_by": "node scripts/record-host-contract.mjs claude",
+ "steps": [
+  {
+   "label": "version",
+   "args": [
+    "--version"
+   ],
+   "exit": 0,
+   "stdout": "2.1.334 (Claude Code)\n",
+   "stderr": "",
+   "mcpServers": null
+  },
+  {
+   "label": "get a server that is not there",
+   "args": [
+    "mcp",
+    "get",
+    "theangry-skills"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "No MCP server named \"theangry-skills\". Run `claude mcp add` to add one.\n",
+   "mcpServers": null
+  },
+  {
+   "label": "list with no servers",
+   "args": [
+    "mcp",
+    "list"
+   ],
+   "exit": 0,
+   "stdout": "No MCP servers configured. Use `claude mcp add` to add a server.\n",
+   "stderr": "",
+   "mcpServers": null
+  },
+  {
+   "label": "remove a server that is not there",
+   "args": [
+    "mcp",
+    "remove",
+    "theangry-skills",
+    "--scope",
+    "user"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "No MCP server named \"theangry-skills\" in user scope\n",
+   "mcpServers": null
+  },
+  {
+   "label": "add a server with a bearer header",
+   "args": [
+    "mcp",
+    "add",
+    "--scope",
+    "user",
+    "--transport",
+    "http",
+    "theangry-skills",
+    "{url}",
+    "--header",
+    "Authorization: Bearer {token}"
+   ],
+   "exit": 0,
+   "stdout": "Added HTTP MCP server theangry-skills with URL: {url} to user config\nHeaders: {\n  \"Authorization\": \"[REDACTED]\"\n}\nFile modified: {config}/.claude.json\n",
+   "stderr": "",
+   "mcpServers": {
+    "theangry-skills": {
+     "type": "http",
+     "url": "{url}",
+     "headers": {
+      "Authorization": "Bearer {token}"
+     }
+    }
+   }
+  },
+  {
+   "label": "get it",
+   "args": [
+    "mcp",
+    "get",
+    "theangry-skills"
+   ],
+   "exit": 0,
+   "stdout": "theangry-skills:\n  Scope: User config (available in all your projects)\n  Status: ✔ Connected\n  Type: http\n  URL: {url}\n  Headers:\n    Authorization: Bearer {token}\n\nTo remove this server, run: claude mcp remove theangry-skills -s user\n",
+   "stderr": "",
+   "mcpServers": {
+    "theangry-skills": {
+     "type": "http",
+     "url": "{url}",
+     "headers": {
+      "Authorization": "Bearer {token}"
+     }
+    }
+   }
+  },
+  {
+   "label": "list it",
+   "args": [
+    "mcp",
+    "list"
+   ],
+   "exit": 0,
+   "stdout": "Checking MCP server health…\n\ntheangry-skills: {url} (HTTP) - ✔ Connected\n",
+   "stderr": "",
+   "mcpServers": {
+    "theangry-skills": {
+     "type": "http",
+     "url": "{url}",
+     "headers": {
+      "Authorization": "Bearer {token}"
+     }
+    }
+   }
+  },
+  {
+   "label": "add the same name again",
+   "args": [
+    "mcp",
+    "add",
+    "--scope",
+    "user",
+    "--transport",
+    "http",
+    "theangry-skills",
+    "{dead}"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "MCP server theangry-skills already exists in user config\n",
+   "mcpServers": {
+    "theangry-skills": {
+     "type": "http",
+     "url": "{url}",
+     "headers": {
+      "Authorization": "Bearer {token}"
+     }
+    }
+   }
+  },
+  {
+   "label": "remove it",
+   "args": [
+    "mcp",
+    "remove",
+    "theangry-skills",
+    "--scope",
+    "user"
+   ],
+   "exit": 0,
+   "stdout": "Removed MCP server theangry-skills from user config\nFile modified: {config}/.claude.json\n",
+   "stderr": "",
+   "mcpServers": {}
+  },
+  {
+   "label": "get it after removing it",
+   "args": [
+    "mcp",
+    "get",
+    "theangry-skills"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": "No MCP server named \"theangry-skills\". Run `claude mcp add` to add one.\n",
+   "mcpServers": {}
+  },
+  {
+   "label": "add a server with no header, at an address nobody listens on",
+   "args": [
+    "mcp",
+    "add",
+    "--scope",
+    "user",
+    "--transport",
+    "http",
+    "theangry-skills",
+    "{dead}"
+   ],
+   "exit": 0,
+   "stdout": "Added HTTP MCP server theangry-skills with URL: http://127.0.0.1:1/mcp to user config\nFile modified: {config}/.claude.json\n",
+   "stderr": "",
+   "mcpServers": {
+    "theangry-skills": {
+     "type": "http",
+     "url": "http://127.0.0.1:1/mcp"
+    }
+   }
+  },
+  {
+   "label": "get it",
+   "args": [
+    "mcp",
+    "get",
+    "theangry-skills"
+   ],
+   "exit": 0,
+   "stdout": "theangry-skills:\n  Scope: User config (available in all your projects)\n  Status: ✘ Failed to connect\n  Issue: ECONNREFUSED: Unable to connect. Is the computer able to access the url?\n  Type: http\n  URL: http://127.0.0.1:1/mcp\n\nTo remove this server, run: claude mcp remove theangry-skills -s user\n",
+   "stderr": "",
+   "mcpServers": {
+    "theangry-skills": {
+     "type": "http",
+     "url": "http://127.0.0.1:1/mcp"
+    }
+   }
+  },
+  {
+   "label": "list it",
+   "args": [
+    "mcp",
+    "list"
+   ],
+   "exit": 0,
+   "stdout": "Checking MCP server health…\n\ntheangry-skills: http://127.0.0.1:1/mcp (HTTP) - ✘ Failed to connect — ECONNREFUSED: Unable to connect. Is the computer able to access the url?\n",
+   "stderr": "",
+   "mcpServers": {
+    "theangry-skills": {
+     "type": "http",
+     "url": "http://127.0.0.1:1/mcp"
+    }
+   }
+  },
+  {
+   "label": "remove it",
+   "args": [
+    "mcp",
+    "remove",
+    "theangry-skills",
+    "--scope",
+    "user"
+   ],
+   "exit": 0,
+   "stdout": "Removed MCP server theangry-skills from user config\nFile modified: {config}/.claude.json\n",
+   "stderr": "",
+   "mcpServers": {}
+  },
+  {
+   "label": "add a header that is not a hex token",
+   "args": [
+    "mcp",
+    "add",
+    "--scope",
+    "user",
+    "--transport",
+    "http",
+    "theangry-skills",
+    "{url}",
+    "--header",
+    "Authorization: Bearer new-operator-token"
+   ],
+   "exit": 0,
+   "stdout": "Added HTTP MCP server theangry-skills with URL: {url} to user config\nHeaders: {\n  \"Authorization\": \"[REDACTED]\"\n}\nFile modified: {config}/.claude.json\n",
+   "stderr": "",
+   "mcpServers": {
+    "theangry-skills": {
+     "type": "http",
+     "url": "{url}",
+     "headers": {
+      "Authorization": "Bearer new-operator-token"
+     }
+    }
+   }
+  },
+  {
+   "label": "get it",
+   "args": [
+    "mcp",
+    "get",
+    "theangry-skills"
+   ],
+   "exit": 0,
+   "stdout": "theangry-skills:\n  Scope: User config (available in all your projects)\n  Status: ✔ Connected\n  Type: http\n  URL: {url}\n  Headers:\n    Authorization: Bearer new-operator-token\n\nTo remove this server, run: claude mcp remove theangry-skills -s user\n",
+   "stderr": "",
+   "mcpServers": {
+    "theangry-skills": {
+     "type": "http",
+     "url": "{url}",
+     "headers": {
+      "Authorization": "Bearer new-operator-token"
+     }
+    }
+   }
+  },
+  {
+   "label": "remove it",
+   "args": [
+    "mcp",
+    "remove",
+    "theangry-skills",
+    "--scope",
+    "user"
+   ],
+   "exit": 0,
+   "stdout": "Removed MCP server theangry-skills from user config\nFile modified: {config}/.claude.json\n",
+   "stderr": "",
+   "mcpServers": {}
+  },
+  {
+   "label": "add a Basic header",
+   "args": [
+    "mcp",
+    "add",
+    "--scope",
+    "user",
+    "--transport",
+    "http",
+    "theangry-skills",
+    "{url}",
+    "--header",
+    "Authorization: Basic {token}"
+   ],
+   "exit": 0,
+   "stdout": "Added HTTP MCP server theangry-skills with URL: {url} to user config\nHeaders: {\n  \"Authorization\": \"[REDACTED]\"\n}\nFile modified: {config}/.claude.json\n",
+   "stderr": "",
+   "mcpServers": {
+    "theangry-skills": {
+     "type": "http",
+     "url": "{url}",
+     "headers": {
+      "Authorization": "Basic {token}"
+     }
+    }
+   }
+  },
+  {
+   "label": "get it",
+   "args": [
+    "mcp",
+    "get",
+    "theangry-skills"
+   ],
+   "exit": 0,
+   "stdout": "theangry-skills:\n  Scope: User config (available in all your projects)\n  Status: ✔ Connected\n  Type: http\n  URL: {url}\n  Headers:\n    Authorization: Basic {token}\n\nTo remove this server, run: claude mcp remove theangry-skills -s user\n",
+   "stderr": "",
+   "mcpServers": {
+    "theangry-skills": {
+     "type": "http",
+     "url": "{url}",
+     "headers": {
+      "Authorization": "Basic {token}"
+     }
+    }
+   }
+  },
+  {
+   "label": "remove it",
+   "args": [
+    "mcp",
+    "remove",
+    "theangry-skills",
+    "--scope",
+    "user"
+   ],
+   "exit": 0,
+   "stdout": "Removed MCP server theangry-skills from user config\nFile modified: {config}/.claude.json\n",
+   "stderr": "",
+   "mcpServers": {}
+  },
+  {
+   "label": "add two headers",
+   "args": [
+    "mcp",
+    "add",
+    "--scope",
+    "user",
+    "--transport",
+    "http",
+    "theangry-skills",
+    "{url}",
+    "--header",
+    "Authorization: Bearer {token}",
+    "--header",
+    "X-Other: 1"
+   ],
+   "exit": 0,
+   "stdout": "Added HTTP MCP server theangry-skills with URL: {url} to user config\nHeaders: {\n  \"Authorization\": \"[REDACTED]\",\n  \"X-Other\": \"1\"\n}\nFile modified: {config}/.claude.json\n",
+   "stderr": "",
+   "mcpServers": {
+    "theangry-skills": {
+     "type": "http",
+     "url": "{url}",
+     "headers": {
+      "Authorization": "Bearer {token}",
+      "X-Other": "1"
+     }
+    }
+   }
+  },
+  {
+   "label": "get it",
+   "args": [
+    "mcp",
+    "get",
+    "theangry-skills"
+   ],
+   "exit": 0,
+   "stdout": "theangry-skills:\n  Scope: User config (available in all your projects)\n  Status: ✔ Connected\n  Type: http\n  URL: {url}\n  Headers:\n    Authorization: Bearer {token}\n    X-Other: 1\n\nTo remove this server, run: claude mcp remove theangry-skills -s user\n",
+   "stderr": "",
+   "mcpServers": {
+    "theangry-skills": {
+     "type": "http",
+     "url": "{url}",
+     "headers": {
+      "Authorization": "Bearer {token}",
+      "X-Other": "1"
+     }
+    }
+   }
+  },
+  {
+   "label": "remove it",
+   "args": [
+    "mcp",
+    "remove",
+    "theangry-skills",
+    "--scope",
+    "user"
+   ],
+   "exit": 0,
+   "stdout": "Removed MCP server theangry-skills from user config\nFile modified: {config}/.claude.json\n",
+   "stderr": "",
+   "mcpServers": {}
+  },
+  {
+   "label": "add a server of another name first",
+   "args": [
+    "mcp",
+    "add",
+    "--scope",
+    "user",
+    "--transport",
+    "http",
+    "other",
+    "{dead}"
+   ],
+   "exit": 0,
+   "stdout": "Added HTTP MCP server other with URL: http://127.0.0.1:1/mcp to user config\nFile modified: {config}/.claude.json\n",
+   "stderr": "",
+   "mcpServers": {
+    "other": {
+     "type": "http",
+     "url": "http://127.0.0.1:1/mcp"
+    }
+   }
+  },
+  {
+   "label": "add ours beside it",
+   "args": [
+    "mcp",
+    "add",
+    "--scope",
+    "user",
+    "--transport",
+    "http",
+    "theangry-skills",
+    "{url}",
+    "--header",
+    "Authorization: Bearer {token}"
+   ],
+   "exit": 0,
+   "stdout": "Added HTTP MCP server theangry-skills with URL: {url} to user config\nHeaders: {\n  \"Authorization\": \"[REDACTED]\"\n}\nFile modified: {config}/.claude.json\n",
+   "stderr": "",
+   "mcpServers": {
+    "other": {
+     "type": "http",
+     "url": "http://127.0.0.1:1/mcp"
+    },
+    "theangry-skills": {
+     "type": "http",
+     "url": "{url}",
+     "headers": {
+      "Authorization": "Bearer {token}"
+     }
+    }
+   }
+  },
+  {
+   "label": "remove ours, the other stays",
+   "args": [
+    "mcp",
+    "remove",
+    "theangry-skills",
+    "--scope",
+    "user"
+   ],
+   "exit": 0,
+   "stdout": "Removed MCP server theangry-skills from user config\nFile modified: {config}/.claude.json\n",
+   "stderr": "",
+   "mcpServers": {
+    "other": {
+     "type": "http",
+     "url": "http://127.0.0.1:1/mcp"
+    }
+   }
+  },
+  {
+   "label": "remove the other",
+   "args": [
+    "mcp",
+    "remove",
+    "other",
+    "--scope",
+    "user"
+   ],
+   "exit": 0,
+   "stdout": "Removed MCP server other from user config\nFile modified: {config}/.claude.json\n",
+   "stderr": "",
+   "mcpServers": {}
+  },
+  {
+   "label": "plugin list, with a plugin folder in the skills folder",
+   "args": [
+    "plugin",
+    "list"
+   ],
+   "exit": 0,
+   "stdout": "Skills-directory plugins (.claude/skills/*):\n\n  ❯ theangry-skills@skills-dir\n    Version: 0.1.0\n    Scope: user\n    Path: {config}/skills/theangry-skills\n    Status: ✔ loaded\n\n",
+   "stderr": "",
+   "mcpServers": {}
+  },
+  {
+   "label": "plugin details",
+   "args": [
+    "plugin",
+    "details",
+    "theangry-skills@skills-dir"
+   ],
+   "exit": 0,
+   "stdout": "theangry-skills 0.1.0\n  Description: Routes your agent to the skills in your TheAngrySkills vault.\n  Source: theangry-skills@skills-dir\n\nComponent inventory\n  Skills (0)\n  Agents (0)\n  Hooks (1)  UserPromptSubmit  (harness-only — no model context cost)\n  MCP servers (0)\n  LSP servers (0)\n\nProjected token cost\n  Always-on:   ~0 tok   added to every session\n",
+   "stderr": "",
+   "mcpServers": {}
+  }
+ ]
+}

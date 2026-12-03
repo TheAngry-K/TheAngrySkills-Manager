@@ -1,0 +1,60 @@
+{
+  "id": "theangry-skills",
+  "name": "TheAngrySkills vault",
+  "description": "Search and load skills from the operator's TheAngrySkills vault through the local gateway, hint the right skill before each turn with the agent's decision model, and record each load in OpenClaw's own skill memory.",
+  "categories": [
+    "developer-tools"
+  ],
+  "contracts": {
+    "tools": [
+      "vault_search",
+      "vault_load",
+      "vault_read",
+      "vault_usage"
+    ],
+    "conversationAccess": [
+      "read"
+    ]
+  },
+  "skills": [
+    "./skills"
+  ],
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "gatewayUrl": {
+        "type": "string",
+        "description": "The gateway MCP endpoint, for example http://127.0.0.1:4791/mcp."
+      },
+      "tokenFile": {
+        "type": "string",
+        "description": "Absolute path of a private file holding this harness's bearer token."
+      },
+      "vaultRoot": {
+        "type": "string",
+        "description": "Absolute path of the vault folder the gateway serves. Leave unset when the gateway is on another machine."
+      },
+      "hint": {
+        "type": "boolean",
+        "description": "Before each turn, judge which vault skill fits the message and point the agent at it (default true). The judgment comes from the agent's decisionModel, or else from the gateway's own hint (`theangry-skills v2 gateway hint`)."
+      },
+      "hintLog": {
+        "type": "string",
+        "description": "Optional absolute path of a file where the skill hint appends one JSON line per turn: what it did and why, never the request's text. Off by default."
+      },
+      "hintSource": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "native",
+          "gateway"
+        ],
+        "description": "Where the hint's judgment comes from: auto (the agent's decision model, then the gateway's), native (only the agent's), or gateway (only the gateway's). Default auto."
+      }
+    }
+  }
+}

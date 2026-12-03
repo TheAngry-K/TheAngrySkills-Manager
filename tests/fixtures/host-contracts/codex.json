@@ -1,0 +1,670 @@
+{
+ "binary": "codex-cli 0.173.0",
+ "recorded_by": "node scripts/record-host-contract.mjs codex",
+ "steps": [
+  {
+   "name": "no_config_file",
+   "exit": 0,
+   "servers": [],
+   "error": null
+  },
+  {
+   "name": "empty_file",
+   "exit": 0,
+   "servers": [],
+   "error": null
+  },
+  {
+   "name": "original",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "other",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "https://example.com/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": null,
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "original_plus_ours",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "other",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "https://example.com/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": null,
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    },
+    {
+     "name": "theangry-skills",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "http://127.0.0.1:4791/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": {
+       "Authorization": "Bearer abababababababababababababababababababababababababababababababab"
+      },
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "original_crlf_plus_ours",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "other",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "https://example.com/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": null,
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    },
+    {
+     "name": "theangry-skills",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "http://127.0.0.1:4791/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": {
+       "Authorization": "Bearer abababababababababababababababababababababababababababababababab"
+      },
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "ours_only",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "theangry-skills",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "http://127.0.0.1:4791/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": {
+       "Authorization": "Bearer abababababababababababababababababababababababababababababababab"
+      },
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "stdio_server",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "s",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "stdio",
+      "command": "echo",
+      "args": [
+       "a",
+       "b"
+      ],
+      "env": {
+       "X": "1"
+      },
+      "env_vars": [],
+      "cwd": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "disabled_http",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "d",
+     "enabled": false,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "https://d.example/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": null,
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "bearer_env_var",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "b",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "https://b.example/mcp",
+      "bearer_token_env_var": "TOK",
+      "http_headers": null,
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "startup_timeout",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "t",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "https://t.example/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": null,
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": 5,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "no_transport",
+   "exit": 1,
+   "servers": null,
+   "error": "invalid transport in `mcp_servers.later`"
+  },
+  {
+   "name": "both_transports",
+   "exit": 1,
+   "servers": null,
+   "error": "url is not supported for stdio in `mcp_servers.x`"
+  },
+  {
+   "name": "invalid_syntax",
+   "exit": 1,
+   "servers": null,
+   "error": "unclosed table, expected `]`"
+  },
+  {
+   "name": "inline_mcp_servers_empty",
+   "exit": 0,
+   "servers": [],
+   "error": null
+  },
+  {
+   "name": "inline_mcp_servers_then_header",
+   "exit": 1,
+   "servers": null,
+   "error": "cannot extend value of type inline table with a dotted key"
+  },
+  {
+   "name": "duplicate_table",
+   "exit": 1,
+   "servers": null,
+   "error": "duplicate key"
+  },
+  {
+   "name": "duplicate_key",
+   "exit": 1,
+   "servers": null,
+   "error": "duplicate key"
+  },
+  {
+   "name": "ours_plus_enabled_false",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "theangry-skills",
+     "enabled": false,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "http://127.0.0.1:4791/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": {
+       "Authorization": "Bearer abababababababababababababababababababababababababababababababab"
+      },
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "ours_plus_timeout_after_comment",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "theangry-skills",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "http://127.0.0.1:4791/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": {
+       "Authorization": "Bearer abababababababababababababababababababababababababababababababab"
+      },
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": 5,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "ours_plus_subtable_env",
+   "exit": 1,
+   "servers": null,
+   "error": "env is not supported for streamable_http in `mcp_servers.theangry-skills`"
+  },
+  {
+   "name": "ours_plus_subtable_spaced",
+   "exit": 1,
+   "servers": null,
+   "error": "env is not supported for streamable_http in `mcp_servers.theangry-skills`"
+  },
+  {
+   "name": "ours_plus_escaped_subtable",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "theangry-skills",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "http://127.0.0.1:4791/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": {
+       "Authorization": "Bearer abababababababababababababababababababababababababababababababab"
+      },
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "ours_plus_dotted_key",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "theangry-skills",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "http://127.0.0.1:4791/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": {
+       "Authorization": "Bearer abababababababababababababababababababababababababababababababab"
+      },
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "ours_plus_quoted_subtable",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "theangry-skills",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "http://127.0.0.1:4791/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": {
+       "Authorization": "Bearer abababababababababababababababababababababababababababababababab"
+      },
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "ours_plus_literal_subtable",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "theangry-skills",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "http://127.0.0.1:4791/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": {
+       "Authorization": "Bearer abababababababababababababababababababababababababababababababab"
+      },
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "ours_plus_unquoted_spaced_subtable",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "theangry-skills",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "http://127.0.0.1:4791/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": {
+       "Authorization": "Bearer abababababababababababababababababababababababababababababababab"
+      },
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "ours_plus_comment_bracket",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "theangry-skills",
+     "enabled": false,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "http://127.0.0.1:4791/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": {
+       "Authorization": "Bearer abababababababababababababababababababababababababababababababab"
+      },
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "ours_plus_hash_bracket",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "theangry-skills",
+     "enabled": false,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "http://127.0.0.1:4791/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": {
+       "Authorization": "Bearer abababababababababababababababababababababababababababababababab"
+      },
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "ours_plus_later_without_transport",
+   "exit": 1,
+   "servers": null,
+   "error": "invalid transport in `mcp_servers.later`"
+  },
+  {
+   "name": "ours_plus_later_valid",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "later",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "https://later.example/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": null,
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    },
+    {
+     "name": "theangry-skills",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "http://127.0.0.1:4791/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": {
+       "Authorization": "Bearer abababababababababababababababababababababababababababababababab"
+      },
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "name_taken_quoted_table",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "theangry-skills",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "https://x.example/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": null,
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "name_taken_dotted_key",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "theangry-skills",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "https://x.example/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": null,
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "ours_twice",
+   "exit": 1,
+   "servers": null,
+   "error": "duplicate key"
+  },
+  {
+   "name": "http_headers_not_strings",
+   "exit": 1,
+   "servers": null,
+   "error": "invalid type: integer `1`, expected a string in `mcp_servers.h.http_headers.A`"
+  },
+  {
+   "name": "http_headers_as_table",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "h",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "https://h.example/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": {
+       "Authorization": "Bearer abc"
+      },
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "unknown_key_in_server",
+   "exit": 0,
+   "servers": [
+    {
+     "name": "u",
+     "enabled": true,
+     "disabled_reason": null,
+     "transport": {
+      "type": "streamable_http",
+      "url": "https://u.example/mcp",
+      "bearer_token_env_var": null,
+      "http_headers": null,
+      "env_http_headers": null,
+      "http_headers_helper": null
+     },
+     "startup_timeout_sec": null,
+     "tool_timeout_sec": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "name": "mcp_servers_not_a_table",
+   "exit": 1,
+   "servers": null,
+   "error": "invalid type: integer `3`, expected a map in `mcp_servers`"
+  },
+  {
+   "name": "unknown_top_level_key",
+   "exit": 0,
+   "servers": [],
+   "error": null
+  },
+  {
+   "name": "model_not_a_string",
+   "exit": 1,
+   "servers": null,
+   "error": "invalid type: integer `3`, expected a string in `model`"
+  }
+ ]
+}

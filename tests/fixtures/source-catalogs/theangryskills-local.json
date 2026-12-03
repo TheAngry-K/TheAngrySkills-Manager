@@ -1,0 +1,33 @@
+{
+  "provider": {
+    "id": "theangryskills-local",
+    "kind": "theangryskills",
+    "label": "TheAngrySkills local fixture",
+    "trust_label": "trusted_internal"
+  },
+  "candidates": [
+    {
+      "slug": "codex-alpha",
+      "source": "theangryskills/codex-alpha",
+      "description": "Catalog description must not override scan description.",
+      "purpose": "Catalog candidate for an installed fixture.",
+      "upstream": "upstream-org/codex-alpha",
+      "mirror": "theangryskills-mirror/codex-alpha",
+      "trust_label": "trusted_mirror",
+      "files": [
+        "SKILL.md",
+        "references/guide.md"
+      ]
+    },
+    {
+      "slug": "catalog-only-skill",
+      "source": "theangryskills/catalog-only-skill",
+      "description": "Candidate that is intentionally not installed.",
+      "purpose": "Discovery-only fixture.",
+      "trust_label": "trusted_internal",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

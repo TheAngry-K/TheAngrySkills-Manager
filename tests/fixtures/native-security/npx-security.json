@@ -1,0 +1,12 @@
+{
+  "evidence": [
+    {
+      "slug": "codex-alpha",
+      "source": "theangryskills/codex-alpha",
+      "evidence_id": "fixture-native-codex-alpha",
+      "source_provider": "npx_skills",
+      "verdict": "warn",
+      "summary": "Fixture native security evidence for codex-alpha."
+    }
+  ]
+}
